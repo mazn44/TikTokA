@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الإصدار 4.2 Plus — تقرير تيك توك | Ivan Showroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+* { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+html.dark {
+  --bg:#030308;
+  --bg2:#08080f;
+  --card:rgba(12,12,22,0.72);
+  --card-h:rgba(18,18,32,0.88);
+  --text:#eeeeff;
+  --muted:#8888bb;
+  --border:rgba(255,255,255,0.07);
+  --tt1:#ff0050;
+  --tt2:#00f2ea;
+  --tt3:#ffffff;
+}
+html.light {
+  --bg:#f2f0ff;
+  --bg2:#e8e5ff;
+  --card:rgba(255,255,255,0.88);
+  --card-h:rgba(255,255,255,1);
+  --text:#0d0d1a;
+  --muted:#44447a;
+  --border:rgba(13,13,26,0.09);
+  --tt1:#cc0040;
+  --tt2:#00b8c4;
+  --tt3:#111111;
+}
+
+body {
+  font-family:'Cairo',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:17px;
+  line-height:1.8;
+  overflow-x:hidden;
+  transition:background .5s,color .5s;
+}
+
+/* ── background ── */
+.bg-mesh {
+  position:fixed; inset:0; z-index:-2; overflow:hidden;
+  background:
+    radial-gradient(800px 600px at 90% -5%, rgba(255,0,80,0.18), transparent),
+    radial-gradient(600px 500px at -5% 30%, rgba(0,242,234,0.13), transparent),
+    radial-gradient(400px 350px at 50% 105%, rgba(255,0,80,0.08), transparent);
+}
+html.light .bg-mesh {
+  background:
+    radial-gradient(800px 600px at 90% -5%, rgba(255,0,80,0.09), transparent),
+    radial-gradient(600px 500px at -5% 30%, rgba(0,178,200,0.09), transparent);
+}
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(90px); opacity:.6;
+  animation:floatO 22s ease-in-out infinite alternate;
+}
+.o1{width:500px;height:500px;background:#4d0018;top:-10%;right:-5%;animation-delay:0s;}
+.o2{width:400px;height:400px;background:#003d3a;bottom:-15%;left:-6%;animation-delay:-8s;}
+.o3{width:280px;height:280px;background:#220044;top:40%;left:25%;animation-delay:-15s;}
+html.light .o1{background:#ffb3c6;opacity:.35;}
+html.light .o2{background:#b2f5f0;opacity:.35;}
+html.light .o3{background:#e0d0ff;opacity:.3;}
+@keyframes floatO{
+  0%{transform:translate(0,0) scale(1);}
+  100%{transform:translate(50px,-40px) scale(1.1);}
+}
+
+/* ── glass ── */
+.glass{
+  background:var(--card);
+  backdrop-filter:blur(28px) saturate(1.4);
+  -webkit-backdrop-filter:blur(28px) saturate(1.4);
+  border:1px solid var(--border);
+  box-shadow:0 18px 55px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.05);
+  transition:all .4s cubic-bezier(.2,.8,.2,1);
+}
+html.light .glass{box-shadow:0 14px 44px rgba(13,13,26,0.1),inset 0 1px 0 rgba(255,255,255,0.9);}
+.glass:hover{background:var(--card-h);transform:translateY(-2px);box-shadow:0 28px 70px rgba(0,0,0,0.4);}
+html.light .glass:hover{box-shadow:0 22px 60px rgba(13,13,26,0.14);}
+
+/* ── tilt ── */
+.tilt{transform-style:preserve-3d;will-change:transform;}
+
+/* ── shimmer ── */
+.shimmer{position:relative;overflow:hidden;}
+.shimmer::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,0.08) 50%,transparent 80%);
+  transform:translateX(-100%);animation:shim 3.5s infinite;
+}
+html.light .shimmer::after{background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,0.45) 50%,transparent 80%);}
+@keyframes shim{100%{transform:translateX(200%);}}
+
+/* ── sidebar ── */
+.sl{transition:all .3s;}
+.sl.active{background:var(--card-h);}
+.sl.active .num{background:linear-gradient(135deg,var(--tt1),var(--tt2));color:#fff;}
+
+/* ── badges ── */
+.bup{background:linear-gradient(135deg,#16a34a,#15803d);}
+.bdn{background:linear-gradient(135deg,#dc2626,#b91c1c);}
+.bne{background:linear-gradient(135deg,#ca8a04,#a16207);}
+
+/* ── TikTok gradient text ── */
+.tt-grad{
+  background:linear-gradient(135deg,#ff0050 0%,#ff4080 40%,#00f2ea 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.tt-grad2{
+  background:linear-gradient(135deg,#00f2ea 0%,#7affef 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+/* ── progress ── */
+.prog-fill{background:linear-gradient(90deg,#ff0050,#ff4080,#00f2ea);}
+
+/* ── glow ── */
+@keyframes glw{
+  0%,100%{box-shadow:0 0 20px rgba(255,0,80,0.3);}
+  50%{box-shadow:0 0 40px rgba(255,0,80,0.6),0 0 60px rgba(0,242,234,0.2);}
+}
+.glow{animation:glw 3s ease-in-out infinite;}
+
+/* ── fade up ── */
+@keyframes fu{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.fi1{animation:fu .6s .0s both;}
+.fi2{animation:fu .6s .12s both;}
+.fi3{animation:fu .6s .24s both;}
+
+/* ── bar ── */
+.bar-fill{transition:width 1.6s cubic-bezier(.2,.8,.2,1);}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:rgba(255,0,80,.4);border-radius:10px;}
+
+/* ── showroom hero image ── */
+.hero-img{
+  width:100%;max-width:340px;
+  border-radius:20px;
+  box-shadow:0 24px 70px rgba(255,0,80,0.25),0 0 0 2px rgba(255,0,80,0.15);
+  object-fit:cover;
+  aspect-ratio:16/9;
+}
+.logo-ring{
+  width:48px;height:48px;
+  border-radius:14px;
+  overflow:hidden;
+  border:2px solid rgba(255,0,80,0.4);
+  object-fit:cover;
+}
+
+/* ── TikTok icon badge ── */
+.tt-badge{
+  background:linear-gradient(135deg,#010101 60%,#ff0050);
+  border:1px solid rgba(255,0,80,0.3);
+}
+
+/* light fixes */
+html.light h1,html.light h2,html.light h3{color:#0d0d1a;}
+html.light .opacity-70{opacity:.65;}
+</style>
+</head>
+<body>
+<div class="bg-mesh">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+</div>
+<canvas id="cv" class="fixed inset-0 -z-10 opacity-[0.12]"></canvas>
+
+<!-- theme -->
+<button id="themeBtn" class="fixed top-6 left-6 z-[100] glass w-12 h-12 rounded-2xl flex items-center justify-center hover:scale-105 active:scale-95">
+  <div id="themeIco"></div>
+</button>
+
+<!-- logo bar -->
+<div class="fixed top-6 right-6 z-[100]">
+  <div class="glass rounded-2xl px-4 py-2.5 flex items-center gap-3">
+    <img src="/mnt/user-data/uploads/WA_1777113788015.jpeg" class="logo-ring" alt="Ivan Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="logo-ring bg-gradient-to-br from-red-600 to-cyan-400 hidden items-center justify-center font-black text-white text-sm">i</div>
+    <div>
+      <div class="font-black text-sm leading-tight">Ivan Showroom</div>
+      <div class="text-xs opacity-50 leading-tight">تيك توك Analytics</div>
+    </div>
+  </div>
+</div>
+
+<!-- sidebar -->
+<aside class="fixed top-0 right-0 bottom-0 z-30 w-[260px] hidden xl:flex flex-col pt-24 pb-32 px-4 overflow-y-auto">
+  <div class="glass rounded-3xl p-4 flex-1">
+    <div class="text-xs font-bold opacity-40 uppercase tracking-widest mb-4 px-2">الأقسام</div>
+    <nav id="sideNav" class="space-y-1"></nav>
+  </div>
+</aside>
+
+<main class="xl:pr-[280px] pb-32">
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="relative px-6 pt-28 pb-14 overflow-hidden">
+  <div class="max-w-[1200px] mx-auto">
+
+    <div class="fi1 mb-6 flex flex-wrap items-center gap-3">
+      <span class="glass px-4 py-1.5 rounded-full text-sm font-bold tt-grad">الإصدار 4.2 Plus</span>
+      <span class="glass px-4 py-1.5 rounded-full text-sm font-bold opacity-70">25 أبريل 2026</span>
+      <span class="tt-badge glass px-4 py-1.5 rounded-full text-sm font-bold text-white flex items-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.22 8.22 0 004.81 1.54V6.79a4.85 4.85 0 01-1.04-.1z"/></svg>
+        TikTok Report
+      </span>
+    </div>
+
+    <div class="fi2 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">
+          تقرير <span class="tt-grad">تيك توك</span>
+          <br>معرض إيفان للأثاث
+        </h1>
+        <p class="text-xl opacity-70 mb-7 leading-relaxed">
+          تحليل شامل ودقيق لأداء حساب <span class="font-bold">@ma3rdivan1</span> — 160.9K متابع، 2.6M مشاهدة، وأداء استثنائي يستحق التعمق. كل رقم مستخرج مباشرة من لوحة التحليلات.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <div class="glass rounded-2xl px-5 py-3 text-center">
+            <div class="text-2xl font-black" style="color:#ff0050">160.9K</div>
+            <div class="text-xs opacity-60 mt-0.5">متابع</div>
+          </div>
+          <div class="glass rounded-2xl px-5 py-3 text-center">
+            <div class="text-2xl font-black" style="color:#00f2ea">2.6M</div>
+            <div class="text-xs opacity-60 mt-0.5">مشاهدة / 28 يوم</div>
+          </div>
+          <div class="glass rounded-2xl px-5 py-3 text-center">
+            <div class="text-2xl font-black text-amber-400">3.7M</div>
+            <div class="text-xs opacity-60 mt-0.5">إعجاب كلي</div>
+          </div>
+          <div class="glass rounded-2xl px-5 py-3 text-center">
+            <div class="text-2xl font-black text-emerald-400">10K</div>
+            <div class="text-xs opacity-60 mt-0.5">مشاركة / 28 يوم</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- showroom image -->
+      <div class="flex justify-center lg:justify-end">
+        <div class="glass rounded-3xl p-3 glow">
+          <img
+            src="/mnt/user-data/uploads/WA_1777113829083.jpeg"
+            alt="Ivan Showroom"
+            class="hero-img"
+            onerror="this.parentElement.innerHTML='<div class=\'w-full max-w-[340px] aspect-video rounded-2xl bg-gradient-to-br from-red-900/30 to-cyan-900/20 flex items-center justify-center\'><span class=\'opacity-30 text-sm\'>صورة المعرض</span></div>'"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ SEC 1 — EXECUTIVE SUMMARY ══════════════════ -->
+<section id="sec1" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl glow">1</div>
+    <h2 class="text-3xl md:text-4xl font-black">الملخص التنفيذي</h2>
+  </div>
+
+  <!-- 4 big cards -->
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-7">
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-red-500/15 flex items-center justify-center"><i data-lucide="users" class="w-6 h-6 text-red-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">+8.7%</span>
+      </div>
+      <div class="text-4xl font-black mb-1" style="color:#ff0050">160.9K</div>
+      <div class="opacity-70">متابع (الإجمالي)</div>
+    </div>
+
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 flex items-center justify-center"><i data-lucide="play" class="w-6 h-6 text-cyan-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">+3.6%</span>
+      </div>
+      <div class="text-4xl font-black mb-1" style="color:#00f2ea">2.6M</div>
+      <div class="opacity-70">مشاهدة (28 يوم)</div>
+    </div>
+
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 flex items-center justify-center"><i data-lucide="heart" class="w-6 h-6 text-amber-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">إجمالي</span>
+      </div>
+      <div class="text-4xl font-black mb-1 text-amber-400">3.7M</div>
+      <div class="opacity-70">إعجاب كلي</div>
+    </div>
+
+    <div class="tilt glass shimmer rounded-3xl p-7">
+      <div class="flex items-start justify-between mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 flex items-center justify-center"><i data-lucide="share-2" class="w-6 h-6 text-emerald-400"></i></div>
+        <span class="bup text-white text-xs font-bold px-2.5 py-1 rounded-full">+8.3%</span>
+      </div>
+      <div class="text-4xl font-black mb-1 text-emerald-400">10K</div>
+      <div class="opacity-70">مشاركة (28 يوم)</div>
+    </div>
+  </div>
+
+  <!-- sub stats -->
+  <div class="grid md:grid-cols-3 gap-5 mb-7">
+    <div class="glass rounded-3xl p-7">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5 text-red-400"></i></div>
+        <h3 class="font-bold text-lg">المتابعون الجدد</h3>
+      </div>
+      <div class="text-3xl font-black text-red-400 mb-1">175</div>
+      <div class="opacity-70 text-sm">صافي متابع جديد / 28 يوم</div>
+      <div class="mt-2 flex items-center gap-2">
+        <span class="bup text-white text-xs px-2 py-0.5 rounded-full">+14 (+8.7%)</span>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-7">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5 text-cyan-400"></i></div>
+        <h3 class="font-bold text-lg">التعليقات</h3>
+      </div>
+      <div class="text-3xl font-black text-cyan-400 mb-1">714</div>
+      <div class="opacity-70 text-sm">تعليق / 28 يوم</div>
+      <div class="mt-2 flex items-center gap-2">
+        <span class="bdn text-white text-xs px-2 py-0.5 rounded-full">-72 (-9.2%)</span>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-7">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center"><i data-lucide="eye" class="w-5 h-5 text-purple-400"></i></div>
+        <h3 class="font-bold text-lg">مشاهدات الملف</h3>
+      </div>
+      <div class="text-3xl font-black text-purple-400 mb-1">41K</div>
+      <div class="opacity-70 text-sm">زيارة للملف الشخصي / 28 يوم</div>
+      <div class="mt-2 flex items-center gap-2">
+        <span class="bdn text-white text-xs px-2 py-0.5 rounded-full">-322 (-0.8%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- insight card -->
+  <div class="glass rounded-3xl p-8 border-r-4" style="border-color:#ff0050">
+    <div class="flex gap-4">
+      <i data-lucide="award" class="w-8 h-8 text-red-400 flex-shrink-0 mt-1"></i>
+      <div>
+        <div class="font-black text-xl mb-2">الخلاصة الفورية</div>
+        <p class="text-xl opacity-90 leading-relaxed">حساب <strong>@ma3rdivan1</strong> يمتلك 160.9K متابع مع 2.6M مشاهدة في 28 يوماً فقط — هذا يعني أن المحتوى يُوزَّع بقوة خارج دائرة المتابعين، وهو أقوى مؤشر على نجاح خوارزمية TikTok لهذا الحساب.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ SEC 2 — FULL STATS ══════════════════ -->
+<section id="sec2" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">2</div>
+    <h2 class="text-3xl md:text-4xl font-black">الإحصائيات الكاملة</h2>
+  </div>
+
+  <!-- 28 days vs 7 days comparison -->
+  <div class="grid lg:grid-cols-2 gap-5 mb-6">
+    <div class="glass rounded-3xl p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="calendar" class="w-5 h-5 text-red-400"></i></div>
+        <h3 class="text-xl font-bold">28 يوماً — 25 مارس إلى 21 أبريل</h3>
+      </div>
+      <div class="grid grid-cols-2 gap-5">
+        <div><div class="text-2xl font-black" style="color:#ff0050">2.6M</div><div class="opacity-70 text-sm mt-0.5">مشاهدة منشورات</div></div>
+        <div><div class="text-2xl font-black text-amber-400">42K</div><div class="opacity-70 text-sm mt-0.5">إعجاب</div></div>
+        <div><div class="text-2xl font-black text-emerald-400">10K</div><div class="opacity-70 text-sm mt-0.5">مشاركة</div></div>
+        <div><div class="text-2xl font-black text-cyan-400">714</div><div class="opacity-70 text-sm mt-0.5">تعليق</div></div>
+        <div><div class="text-2xl font-black text-purple-400">41K</div><div class="opacity-70 text-sm mt-0.5">زيارة الملف</div></div>
+        <div><div class="text-2xl font-black text-pink-400">175</div><div class="opacity-70 text-sm mt-0.5">متابع جديد</div></div>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-8 border border-cyan-500/20">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center"><i data-lucide="zap" class="w-5 h-5 text-cyan-400"></i></div>
+        <h3 class="text-xl font-bold">7 أيام — 15 إلى 21 أبريل</h3>
+      </div>
+      <div class="grid grid-cols-2 gap-5">
+        <div><div class="text-2xl font-black" style="color:#00f2ea">513K</div><div class="opacity-70 text-sm mt-0.5">مشاهدة</div><span class="bup text-white text-xs px-2 py-0.5 rounded-full">+14%</span></div>
+        <div><div class="text-2xl font-black text-amber-400">7,670</div><div class="opacity-70 text-sm mt-0.5">إعجاب</div><span class="bup text-white text-xs px-2 py-0.5 rounded-full">+2%</span></div>
+        <div><div class="text-2xl font-black text-emerald-400">1,662</div><div class="opacity-70 text-sm mt-0.5">مشاركة</div><span class="bup text-white text-xs px-2 py-0.5 rounded-full">+13.1%</span></div>
+        <div><div class="text-2xl font-black text-cyan-400">137</div><div class="opacity-70 text-sm mt-0.5">تعليق</div><span class="bup text-white text-xs px-2 py-0.5 rounded-full">+11.4%</span></div>
+        <div><div class="text-2xl font-black text-purple-400">8,186</div><div class="opacity-70 text-sm mt-0.5">زيارة الملف</div><span class="bup text-white text-xs px-2 py-0.5 rounded-full">+15%</span></div>
+        <div><div class="text-2xl font-black text-pink-400">468K</div><div class="opacity-70 text-sm mt-0.5">إجمالي مشاهدي</div><span class="bup text-white text-xs px-2 py-0.5 rounded-full">+10.1%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Viewers breakdown -->
+  <div class="grid md:grid-cols-2 gap-5 mb-6">
+    <div class="glass rounded-3xl p-8">
+      <h3 class="text-xl font-bold mb-6">توزيع المشاهدين — نوع الجنس</h3>
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between mb-2">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-400 inline-block"></span><span class="font-bold">ذكر (مشاهدون)</span></div>
+            <span class="font-black text-blue-400">55%</span>
+          </div>
+          <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-blue-500" style="width:55%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-pink-400 inline-block"></span><span class="font-bold">أنثى (مشاهدات)</span></div>
+            <span class="font-black text-pink-400">45%</span>
+          </div>
+          <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-pink-500" style="width:45%"></div></div>
+        </div>
+        <div class="mt-4 bg-white/5 rounded-2xl p-4">
+          <div class="text-sm font-bold mb-1 text-cyan-400">✓ توازن ممتاز بين الجنسين</div>
+          <div class="text-sm opacity-70">45% نساء ضمن مشاهدي معرض أثاث — مؤشر صحي جداً لأن المرأة غالباً صاحبة قرار الشراء في الأثاث</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-8">
+      <h3 class="text-xl font-bold mb-6">توزيع المتابعين — نوع الجنس</h3>
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between mb-2">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-400 inline-block"></span><span class="font-bold">ذكر (متابعون)</span></div>
+            <span class="font-black text-blue-400">65%</span>
+          </div>
+          <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-blue-500" style="width:65%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-pink-400 inline-block"></span><span class="font-bold">أنثى (متابعون)</span></div>
+            <span class="font-black text-pink-400">35%</span>
+          </div>
+          <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-pink-500" style="width:35%"></div></div>
+        </div>
+        <div class="mt-4 bg-white/5 rounded-2xl p-4">
+          <div class="text-sm font-bold mb-1 text-amber-400">⚠ فجوة بين المشاهدين والمتابعين</div>
+          <div class="text-sm opacity-70">النساء يشاهدن (45%) لكن لا يتابعن (35%) بنفس النسبة — فرصة لاستهداف محتوى يُحفّزهن على المتابعة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Traffic sources -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <div class="flex items-center gap-3 mb-7">
+      <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="route" class="w-5 h-5 text-red-400"></i></div>
+      <h3 class="text-xl font-bold">مصادر حركة البيانات (Traffic Sources)</h3>
+    </div>
+    <div class="space-y-5">
+      <div>
+        <div class="flex justify-between mb-2">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span><span class="font-bold">صفحة "لك" — For You Page</span></div>
+          <span class="font-black text-red-400">82.3%</span>
+        </div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-gradient-to-r from-red-600 to-pink-500" style="width:82.3%"></div></div>
+        <div class="text-xs opacity-50 mt-1">هذا هو المصدر الذهبي — الخوارزمية تدفع محتواك لجمهور جديد باستمرار</div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-cyan-500 inline-block"></span><span class="font-bold">الملف الشخصي</span></div>
+          <span class="font-black text-cyan-400">13.0%</span>
+        </div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-cyan-500" style="width:13%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span><span class="font-bold">البحث</span></div>
+          <span class="font-black text-amber-400">2.9%</span>
+        </div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-amber-500" style="width:2.9%"></div></div>
+        <div class="text-xs opacity-50 mt-1">منخفض — يحتاج تحسين الهاشتاقات والوصف</div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span><span class="font-bold">صفحة أتابعه</span></div>
+          <span class="font-black text-emerald-400">1.8%</span>
+        </div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full rounded-full bg-emerald-500" style="width:1.8%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Best posting time -->
+  <div class="glass rounded-3xl p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5 text-cyan-400"></i></div>
+      <h3 class="text-xl font-bold">أفضل وقت للنشر</h3>
+    </div>
+    <div class="bg-gradient-to-r from-red-500/10 to-cyan-500/10 border border-red-500/20 rounded-2xl p-6 mb-4">
+      <div class="text-3xl font-black mb-2" style="color:#ff0050">12:00 AM منتصف الليل</div>
+      <div class="text-lg opacity-80">22 أبريل — ذروة النشاط من <strong>44,308 متابع</strong> من أصل 160.9K</div>
+    </div>
+    <p class="opacity-70 leading-relaxed">جمهورك الأكثر نشاطاً يكون في منتصف الليل (12am) — وهذا شائع في منطقة الشرق الأوسط. النشر بين 11pm-1am يحقق أعلى معدل مشاهدات في الساعات الأولى وهو ما تفضله خوارزمية TikTok لتوزيع المحتوى.</p>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ SEC 3 — CONTENT ANALYSIS ══════════════════ -->
+<section id="sec3" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">3</div>
+    <h2 class="text-3xl md:text-4xl font-black">تحليل المحتوى الأفضل</h2>
+  </div>
+
+  <!-- Top 4 videos -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <div class="flex items-center gap-3 mb-7">
+      <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="flame" class="w-5 h-5 text-red-400"></i></div>
+      <h3 class="text-xl font-bold">أفضل 4 فيديوهات — الأكثر مشاهدة (28 يوم)</h3>
+    </div>
+    <div class="space-y-4">
+
+      <!-- #1 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4 items-start border border-red-500/20">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center flex-shrink-0 font-black text-white text-2xl">#1</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 leading-snug text-lg">فيديو "15 هزاراً" 🔥🔥 — قبل 3 أسابيع</div>
+          <div class="text-xs opacity-60 mb-3">محتوى تشويقي / عرض منتجات بسعر</div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl" style="color:#ff0050">143K</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-amber-400">~4K+</div><div class="text-xs opacity-60">إعجاب تقديري</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-emerald-400">أعلى</div><div class="text-xs opacity-60">أداء الشهر</div></div>
+          </div>
+          <div class="mt-3 bg-red-500/10 rounded-xl p-3 text-sm opacity-80">💡 <strong>لماذا نجح:</strong> العنوان العددي "15 هزار" يُثير الفضول فوراً — يجبر المشاهد على الإكمال</div>
+        </div>
+      </div>
+
+      <!-- #2 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4 items-start">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center flex-shrink-0 font-black text-white text-2xl">#2</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 leading-snug text-lg">فيديو "توفه ره كا زَرين بو بيك و زاقاً" 👰 — قبل 3 أسابيع</div>
+          <div class="text-xs opacity-60 mb-3">ريلز اجتماعي / عاطفي</div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-cyan-400">56K</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-amber-400">مرتفع</div><div class="text-xs opacity-60">تفاعل</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-purple-400">#2</div><div class="text-xs opacity-60">الترتيب</div></div>
+          </div>
+          <div class="mt-3 bg-cyan-500/10 rounded-xl p-3 text-sm opacity-80">💡 <strong>لماذا نجح:</strong> المحتوى الاجتماعي المحلي (الزواج، التقاليد) يحقق انتشاراً واسعاً في جمهور كردستان</div>
+        </div>
+      </div>
+
+      <!-- #3 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4 items-start">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center flex-shrink-0 font-black text-white text-2xl">#3</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 leading-snug text-lg">"هاته فروتن" ❌❌ — قبل شهر</div>
+          <div class="text-xs opacity-60 mb-3">محتوى خلافي / رأي مثير</div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-amber-400">48K</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-red-400">جيد</div><div class="text-xs opacity-60">تفاعل</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl">#3</div><div class="text-xs opacity-60">الترتيب</div></div>
+          </div>
+          <div class="mt-3 bg-amber-500/10 rounded-xl p-3 text-sm opacity-80">💡 <strong>لماذا نجح:</strong> العنوان الاستفزازي والعلامة ❌ تجعل المشاهد يريد معرفة السبب — hook قوي جداً</div>
+        </div>
+      </div>
+
+      <!-- #4 -->
+      <div class="bg-white/5 rounded-2xl p-5 flex flex-col md:flex-row gap-4 items-start">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center flex-shrink-0 font-black text-white text-2xl">#4</div>
+        <div class="flex-1">
+          <div class="font-bold mb-1 leading-snug text-lg">فيديو رقم "2" — قبل شهر</div>
+          <div class="text-xs opacity-60 mb-3">محتوى منتجات داخل المعرض</div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-emerald-400">42K</div><div class="text-xs opacity-60">مشاهدة</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl">#4</div><div class="text-xs opacity-60">الترتيب</div></div>
+            <div class="text-center bg-black/10 rounded-xl p-2"><div class="font-black text-xl text-cyan-400">جيد</div><div class="text-xs opacity-60">الأداء</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spike insight -->
+  <div class="glass rounded-3xl p-8 border border-cyan-500/30">
+    <div class="flex gap-4">
+      <i data-lucide="zap" class="w-8 h-8 text-cyan-400 flex-shrink-0 mt-1"></i>
+      <div>
+        <div class="font-black text-xl mb-2" style="color:#00f2ea">ذروة تاريخية: 14 أبريل — 111K مشاهدة في يوم واحد!</div>
+        <p class="opacity-90 leading-relaxed text-lg">الرسم البياني يُظهر أن 14 أبريل شهد قفزة تصل لـ 111K مشاهدة في يوم واحد — وهو ضعف المعدل اليومي الطبيعي (65K-85K). هذا يعني وجود فيديو اخترق خوارزمية "For You" بشكل استثنائي. تحليل هذا الفيديو تحديداً وتكرار صيغته هو أهم خطوة تالية.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ SEC 4 — STRENGTHS ══════════════════ -->
+<section id="sec4" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">4</div>
+    <h2 class="text-3xl md:text-4xl font-black">نقاط القوة</h2>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="tilt glass rounded-3xl p-7 border-r-4" style="border-color:#ff0050">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5 text-red-400"></i></div>
+        <h3 class="font-bold text-lg">160.9K متابع — حضور ضخم</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">لمعرض أثاث محلي في دهوك، 160K+ متابع على TikTok هو رقم استثنائي جداً. هذا الجمهور يمثل قاعدة عملاء محتملين ضخمة يمكن تحويلها لمبيعات فعلية.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4" style="border-color:#00f2ea">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-cyan-400"></i></div>
+        <h3 class="font-bold text-lg">2.6M مشاهدة في 28 يوماً</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">معدل أكثر من 92,000 مشاهدة يومياً — يدل على أن الخوارزمية تحب هذا المحتوى وتوزعه لجمهور واسع خارج قائمة المتابعين.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-amber-500">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5 text-amber-400"></i></div>
+        <h3 class="font-bold text-lg">82.3% من صفحة "لك" — ذهب خوارزمي</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">أكثر من 4 من كل 5 مشاهدات تأتي من For You Page — أعلى مؤشر ممكن لنجاح TikTok. يعني المحتوى يخترق الجمهور الجديد باستمرار وليس فقط المتابعين.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-emerald-500">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center"><i data-lucide="share-2" class="w-5 h-5 text-emerald-400"></i></div>
+        <h3 class="font-bold text-lg">10K مشاركة — محتوى يُنتشر</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">المشاركة هي أقوى إشارة ثقة على TikTok — 10K مشاركة تعني الناس تُرسل المحتوى لأصدقائها، وهو أثمن شكل من أشكال التسويق المجاني.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-purple-500">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center"><i data-lucide="heart" class="w-5 h-5 text-purple-400"></i></div>
+        <h3 class="font-bold text-lg">3.7 مليون إعجاب كلي</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">3.7M إعجاب تراكمي على الحساب مع فيديوهات منتجات يدل على محتوى محبوب ومتنوع يبني علاقة حقيقية مع الجمهور.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-pink-500">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-pink-500/15 flex items-center justify-center"><i data-lucide="users-round" class="w-5 h-5 text-pink-400"></i></div>
+        <h3 class="font-bold text-lg">جمهور 45% نساء — قرار الشراء</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">45% من المشاهدين نساء في قطاع الأثاث — هذا ممتاز لأن المرأة هي صاحبة القرار الفعلي في شراء الأثاث في معظم الأسر. الخوارزمية تصلها تلقائياً.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ SEC 5 — WEAKNESSES ══════════════════ -->
+<section id="sec5" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">5</div>
+    <h2 class="text-3xl md:text-4xl font-black">نقاط الضعف</h2>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-red-500/50">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="dollar-sign" class="w-5 h-5 text-red-400"></i></div>
+        <h3 class="font-bold text-lg">المكافآت = $0.00 تماماً</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">2.6M مشاهدة و$0 مكافآت — يعني TikTok Creator Fund غير مفعّل أو الحساب غير مؤهل. فرصة دخل إضافي مهدرة. يجب تفعيل TikTok Series أو TikTok Shop.</p>
+      <div class="mt-3 bdn text-white text-xs px-3 py-1 rounded-full inline-block">خسارة دخل مباشر</div>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-orange-500/50">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/15 flex items-center justify-center"><i data-lucide="search" class="w-5 h-5 text-orange-400"></i></div>
+        <h3 class="font-bold text-lg">البحث 2.9% فقط — ضعف SEO</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">فقط 2.9% من المشاهدين يجدونك عبر البحث — يعني الهاشتاقات والوصف النصي ضعيف جداً. TikTok Search نما بشكل كبير في 2025-2026 كـ Search Engine مستقل.</p>
+      <div class="mt-3 bdn text-white text-xs px-3 py-1 rounded-full inline-block">أولوية عالية</div>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-yellow-500/50">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-yellow-500/15 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5 text-yellow-400"></i></div>
+        <h3 class="font-bold text-lg">التعليقات انخفضت -9.2%</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">714 تعليق مع انخفاض 9.2% — يعني تراجع التفاعل الحواري. التعليقات هي أقوى إشارة للخوارزمية بعد المشاركة. يجب تشجيع الجمهور على التعليق بأسئلة مباشرة.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-rose-500/50">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 flex items-center justify-center"><i data-lucide="user-plus" class="w-5 h-5 text-rose-400"></i></div>
+        <h3 class="font-bold text-lg">175 متابع جديد فقط — نسبة تحويل 0.0067%</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">2.6M مشاهدة أنتجت 175 متابعاً فقط — أي أن 99.99% من المشاهدين لا يتابعون. الـ CTA "اتبعنا" يجب أن يكون في كل فيديو، وصريحاً ومباشراً.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-slate-500/50">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-slate-500/15 flex items-center justify-center"><i data-lucide="link" class="w-5 h-5 text-slate-400"></i></div>
+        <h3 class="font-bold text-lg">لا TikTok Shop مفعّل</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">مع 160K متابع ومنتجات أثاث بصرية ومميزة، غياب TikTok Shop يعني خسارة فرصة البيع المباشر من التطبيق. تكامل الشراء داخل TikTok يضاعف الإيرادات.</p>
+    </div>
+
+    <div class="tilt glass rounded-3xl p-7 border-r-4 border-indigo-500/50">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 flex items-center justify-center"><i data-lucide="bar-chart-2" class="w-5 h-5 text-indigo-400"></i></div>
+        <h3 class="font-bold text-lg">مشاهدات الملف الشخصي -0.8%</h3>
+      </div>
+      <p class="opacity-80 leading-relaxed">41K زيارة للملف مع انخفاض طفيف — يدل على أن الزوار يشاهدون الفيديوهات لكن لا يذهبون للملف لمعرفة المزيد. الـ Bio غير محفّز بما يكفي للنقر.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ SEC 6 — EDIT / KEEP ══════════════════ -->
+<section id="sec6" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">6</div>
+    <h2 class="text-3xl md:text-4xl font-black">ماذا يحتاج تعديل وماذا يبقى</h2>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="glass rounded-3xl p-8 border border-red-500/20">
+      <div class="flex items-center gap-3 mb-7">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 flex items-center justify-center"><i data-lucide="edit" class="w-5 h-5 text-red-400"></i></div>
+        <h3 class="text-xl font-bold text-red-300">يحتاج تعديل عاجل</h3>
+      </div>
+      <div class="space-y-4">
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="x" class="w-3 h-3 text-red-400"></i></div>
+          <div>
+            <div class="font-bold">الـ CTA في نهاية كل فيديو</div>
+            <div class="text-sm opacity-70">أضف "اتبعنا للمزيد" و"تواصل معنا على الرابط بالبايو" في آخر 3 ثواني من كل فيديو</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="x" class="w-3 h-3 text-red-400"></i></div>
+          <div>
+            <div class="font-bold">الهاشتاقات والوصف</div>
+            <div class="text-sm opacity-70">أضف: #أثاث_دهوك #أثاث_كردستان #غرفة_نوم #ديكور_عراق #furniture مع وصف نصي واضح في كل منشور</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="x" class="w-3 h-3 text-red-400"></i></div>
+          <div>
+            <div class="font-bold">تفعيل TikTok Creator Fund / Series</div>
+            <div class="text-sm opacity-70">مع 160K متابع أنت مؤهل للبرامج المدفوعة — $0 مكافآت حالياً يعني فرصة مهدرة</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="x" class="w-3 h-3 text-red-400"></i></div>
+          <div>
+            <div class="font-bold">سؤال في كل فيديو لتحفيز التعليقات</div>
+            <div class="text-sm opacity-70">انهِ كل فيديو بسؤال: "أيهم تفضل؟ عليّق بالرقم" — التعليقات انخفضت 9.2% ويجب إعادتها للارتفاع</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="x" class="w-3 h-3 text-red-400"></i></div>
+          <div>
+            <div class="font-bold">وقت النشر — انشر قبل 12am بـ 30 دقيقة</div>
+            <div class="text-sm opacity-70">الجمهور أكثر نشاطاً عند 12am — انشر الساعة 11:30pm لتصل الفيديوهات لذروة الجمهور النشط</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-8 border border-emerald-500/20">
+      <div class="flex items-center gap-3 mb-7">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i></div>
+        <h3 class="text-xl font-bold text-emerald-300">يبقى كما هو ✓</h3>
+      </div>
+      <div class="space-y-4">
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-emerald-400"></i></div>
+          <div>
+            <div class="font-bold">أسلوب الـ Hook العددي</div>
+            <div class="text-sm opacity-70">"15 هزار" و"هاته فروتن" — عناوين مثيرة للفضول تحقق مشاهدة عالية. استمر بنفس الأسلوب</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-emerald-400"></i></div>
+          <div>
+            <div class="font-bold">المحتوى المحلي الاجتماعي</div>
+            <div class="text-sm opacity-70">الفيديوهات بالكردية والعربية المحلية تحقق أعلى تفاعل — لا تغير هذا أبداً</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-emerald-400"></i></div>
+          <div>
+            <div class="font-bold">الظهور الشخصي في الفيديو</div>
+            <div class="text-sm opacity-70">الوجه الحقيقي يبني ثقة — استمر بالظهور الشخصي وتقديم المنتجات بنفسك</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-emerald-400"></i></div>
+          <div>
+            <div class="font-bold">المشاريع (17 مشروع)</div>
+            <div class="text-sm opacity-70">تنظيم المحتوى في مشاريع منفصلة يسهّل على الزائر الجديد اكتشاف تخصصات المعرض</div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-emerald-400"></i></div>
+          <div>
+            <div class="font-bold">تنوع المحتوى (ترفيهي + معلوماتي + عرض)</div>
+            <div class="text-sm opacity-70">التوازن بين الفيديوهات المضحكة وعروض المنتجات هو سر نجاح الحساب</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ SEC 7 — 90 DAY PLAN ══════════════════ -->
+<section id="sec7" class="px-6 py-14 scroll-mt-24">
+<div class="max-w-[1200px] mx-auto">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center font-black text-xl">7</div>
+    <h2 class="text-3xl md:text-4xl font-black">خطة العمل الحقيقية — 90 يوماً</h2>
+  </div>
+
+  <div class="mb-6 glass rounded-3xl p-6" style="border:1px solid rgba(255,0,80,0.3)">
+    <p class="opacity-80 leading-relaxed text-lg">الهدف: الوصول من <span class="font-black" style="color:#ff0050">160.9K إلى 250K متابع</span>، ورفع مشاهدات الشهر من 2.6M إلى <span class="font-black" style="color:#00f2ea">5M+</span>، وتحقيق <span class="font-black text-amber-400">أول دخل مادي مباشر</span> من TikTok خلال 3 أشهر.</p>
+  </div>
+
+  <div class="space-y-6">
+    <!-- Phase 1 -->
+    <div class="flex gap-6 items-start">
+      <div class="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full glass flex items-center justify-center flex-shrink-0 z-10 glow" style="border:2px solid rgba(255,0,80,0.5)">
+        <span class="text-2xl md:text-3xl font-black" style="color:#ff0050">30</span>
+      </div>
+      <div class="glass rounded-3xl p-8 flex-1 -mt-2">
+        <div class="flex items-center gap-3 mb-4">
+          <h3 class="text-2xl font-black">الشهر الأول — التحسين الفوري</h3>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(255,0,80,0.2);color:#ff6080">المرحلة 1</span>
+        </div>
+        <p class="text-lg opacity-90 mb-5">أصلح الأساسيات وكرّر الفيديوهات الناجحة</p>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#ff0050"></i>
+            <span class="text-sm"><span class="font-bold">اليوم 1-3:</span> أضف هاشتاقات لكل فيديو موجود وحدّث الوصف النصي بكلمات مفتاحية (أثاث دهوك، غرفة نوم، ديكور)</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#ff0050"></i>
+            <span class="text-sm"><span class="font-bold">كل فيديو جديد:</span> أضف CTA واضح "اتبعنا + واتساب بالبايو" في آخر 3 ثواني</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#ff0050"></i>
+            <span class="text-sm"><span class="font-bold">اليوم 7:</span> حلّل فيديو 14 أبريل (111K في يوم) وافهم لماذا انتشر — ثم أنتج 3 فيديوهات بنفس الصيغة</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#ff0050"></i>
+            <span class="text-sm"><span class="font-bold">انشر الساعة 11:30pm:</span> بدل الأوقات العشوائية — الجمهور نشط عند 12am وهذا التوقيت يعطيك أفضلية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="flex gap-6 items-start">
+      <div class="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full glass flex items-center justify-center flex-shrink-0 z-10" style="border:2px solid rgba(0,242,234,0.5)">
+        <span class="text-2xl md:text-3xl font-black" style="color:#00f2ea">60</span>
+      </div>
+      <div class="glass rounded-3xl p-8 flex-1 -mt-2">
+        <div class="flex items-center gap-3 mb-4">
+          <h3 class="text-2xl font-black">الشهر الثاني — تحويل المشاهد لزبون</h3>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(0,242,234,0.15);color:#00f2ea">المرحلة 2</span>
+        </div>
+        <p class="text-lg opacity-90 mb-5">ابدأ تحقيق دخل حقيقي من TikTok</p>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#00f2ea"></i>
+            <span class="text-sm"><span class="font-bold">TikTok LIVE أسبوعياً:</span> بث مباشر من داخل المعرض كل جمعة مساءً لعرض المنتجات — يزيد المتابعين بسرعة كبيرة</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#00f2ea"></i>
+            <span class="text-sm"><span class="font-bold">سلسلة محتوى:</span> "غرفة نوم كاملة بـ X دينار" — سلسلة أسعار مباشرة تُشجع على الاستفسار الفوري</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#00f2ea"></i>
+            <span class="text-sm"><span class="font-bold">تعاون مع منشئي محتوى:</span> ادعُ مؤثراً محلياً لزيارة المعرض وتصوير فيديو مشترك — يجلب متابعيه لحسابك</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" style="color:#00f2ea"></i>
+            <span class="text-sm"><span class="font-bold">TikTok Creator Fund:</span> تحقق من أهليتك للبرامج المدفوعة — بـ 160K متابع ومشاهدات بهذا الحجم يجب أن تكون مؤهلاً</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="flex gap-6 items-start">
+      <div class="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full glass flex items-center justify-center flex-shrink-0 z-10" style="border:2px solid rgba(251,188,4,0.5)">
+        <span class="text-2xl md:text-3xl font-black text-amber-400">90</span>
+      </div>
+      <div class="glass rounded-3xl p-8 flex-1 -mt-2">
+        <div class="flex items-center gap-3 mb-4">
+          <h3 class="text-2xl font-black">الشهر الثالث — التوسع للـ 250K</h3>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">المرحلة 3</span>
+        </div>
+        <p class="text-lg opacity-90 mb-5">ضاعف ما نجح واقتحم ربع مليون</p>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+            <span class="text-sm"><span class="font-bold">Duet & Stitch:</span> استخدم ميزة Duet مع فيديوهات تعليقات العملاء — يوسّع الانتشار لجمهور جديد</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+            <span class="text-sm"><span class="font-bold">تقرير مقارن شهري:</span> قارن أداء الأسابيع وحدد الصيغة الأعلى مشاهدة — ضاعفها في الشهر التالي</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+            <span class="text-sm"><span class="font-bold">TikTok Ads:</span> أطلق حملة إعلانية بـ $20-30 لتعزيز أفضل فيديو شهرياً — يضاعف الوصول للجمهور المستهدف في دهوك</span>
+          </div>
+          <div class="flex gap-3 items-start bg-white/5 rounded-xl p-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+            <span class="text-sm"><span class="font-bold">الهدف اليوم 90:</span> 250K متابع + 5M مشاهدة شهرية + 10 استفسار شراء شهرياً من TikTok مباشرة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="mt-8 glass rounded-3xl p-8" style="border:1px solid rgba(255,0,80,0.2)">
+    <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+      <i data-lucide="target" class="w-6 h-6 text-red-400"></i>
+      مؤشرات النجاح — نهاية اليوم 90
+    </h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div class="bg-white/5 rounded-2xl p-4 text-center">
+        <div class="text-3xl font-black mb-1" style="color:#ff0050">250K</div>
+        <div class="text-sm opacity-60">متابع</div>
+      </div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center">
+        <div class="text-3xl font-black mb-1" style="color:#00f2ea">5M+</div>
+        <div class="text-sm opacity-60">مشاهدة/شهر</div>
+      </div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center">
+        <div class="text-3xl font-black mb-1 text-amber-400">1K+</div>
+        <div class="text-sm opacity-60">تعليق/شهر</div>
+      </div>
+      <div class="bg-white/5 rounded-2xl p-4 text-center">
+        <div class="text-3xl font-black mb-1 text-emerald-400">$50+</div>
+        <div class="text-sm opacity-60">مكافآت/شهر</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- footer -->
+<footer class="px-6 pb-32 pt-10 border-t border-white/5">
+  <div class="max-w-[1200px] mx-auto text-center">
+    <div class="glass rounded-3xl p-8 mb-6">
+      <div class="text-2xl font-black mb-3">الخلاصة النهائية</div>
+      <p class="text-lg opacity-80 max-w-2xl mx-auto leading-relaxed">حساب @ma3rdivan1 على TikTok هو الأصل الرقمي الأقوى لمعرض إيفان — 160K متابع و2.6M مشاهدة شهرياً هو رقم يحسدك عليه معظم المعارض التجارية. المطلوب الآن تحويل هذا الانتشار إلى مبيعات حقيقية عبر CTA واضح، ووقت نشر مضبوط، وتفعيل برامج الدخل المهدرة.</p>
+    </div>
+    <p class="opacity-40 tracking-wide font-medium text-sm">Designed exclusively for Ivan Showroom Exhibition by the Marketing Department</p>
+    <p class="opacity-25 text-xs mt-2">Update 4.2 Plus • TikTok Analytics Dashboard • April 25, 2026</p>
+  </div>
+</footer>
+</main>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/9647514844125" target="_blank" class="fixed bottom-28 left-6 z-50 group">
+  <div class="glass rounded-full px-5 py-3.5 flex items-center gap-3 hover:scale-105 transition-all shadow-2xl border border-green-500/20 hover:border-green-500/40">
+    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center group-hover:rotate-12 transition">
+      <i data-lucide="message-circle" class="w-4 h-4 text-white"></i>
+    </div>
+    <span class="font-bold text-sm hidden sm:block">تواصل مع قسم التسويق</span>
+  </div>
+</a>
+
+<!-- Progress Bar -->
+<div class="fixed bottom-0 inset-x-0 z-40">
+  <div class="glass border-t border-white/10">
+    <div class="max-w-[1200px] mx-auto px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="map" class="w-4 h-4 text-red-400"></i>
+        </div>
+        <div class="min-w-0">
+          <div id="pLabel" class="font-bold text-sm truncate">القسم 1 من 7 — الملخص التنفيذي</div>
+          <div id="pPctM" class="text-xs opacity-60 md:hidden">0%</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-1.5" id="pDots"></div>
+        <div id="pPct" class="text-xs font-mono opacity-60 w-10 text-left hidden md:block">0%</div>
+      </div>
+    </div>
+    <div class="h-[3px] w-full bg-black/20">
+      <div id="pBar" class="h-full w-0 prog-fill transition-all duration-300 ease-out"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+lucide.createIcons();
+const html=document.documentElement;
+const thBtn=document.getElementById('themeBtn');
+const thIco=document.getElementById('themeIco');
+
+function setThemeIco(){
+  const d=html.classList.contains('dark');
+  thIco.innerHTML=d?'<i data-lucide="moon" class="w-5 h-5"></i>':'<i data-lucide="sun" class="w-5 h-5"></i>';
+  lucide.createIcons();
+}
+setThemeIco();
+thBtn.addEventListener('click',()=>{
+  html.classList.toggle('dark');html.classList.toggle('light');
+  localStorage.setItem('ivan-theme-tt',html.classList.contains('dark')?'dark':'light');
+  setThemeIco();
+});
+if(localStorage.getItem('ivan-theme-tt')==='light'){html.classList.remove('dark');html.classList.add('light');setThemeIco();}
+
+const secs=[
+  {id:'sec1',name:'الملخص التنفيذي',    short:'الملخص'},
+  {id:'sec2',name:'الإحصائيات الكاملة', short:'الإحصائيات'},
+  {id:'sec3',name:'تحليل المحتوى',       short:'المحتوى'},
+  {id:'sec4',name:'نقاط القوة',          short:'القوة'},
+  {id:'sec5',name:'نقاط الضعف',         short:'الضعف'},
+  {id:'sec6',name:'ما يحتاج تعديل',     short:'التعديلات'},
+  {id:'sec7',name:'خطة العمل 90 يوم',   short:'الخطة'},
+];
+
+const sideNav=document.getElementById('sideNav');
+secs.forEach((s,i)=>{
+  const a=document.createElement('a');
+  a.href=`#${s.id}`;
+  a.className='sl group flex items-center gap-3 px-3 py-3 rounded-2xl border border-transparent hover:bg-white/5';
+  a.innerHTML=`<div class="num w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center font-bold text-sm transition">${i+1}</div><div class="flex-1"><div class="font-bold leading-tight">${s.short}</div><div class="text-xs opacity-60">${s.name.split(' ')[0]}</div></div>`;
+  sideNav.appendChild(a);
+});
+
+const dotsW=document.getElementById('pDots');
+secs.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.className='w-6 h-1.5 rounded-full bg-white/20 transition-all hover:bg-white/40';
+  b.onclick=()=>document.getElementById(secs[i].id).scrollIntoView({behavior:'smooth',block:'start'});
+  dotsW.appendChild(b);
+});
+
+const sLinks=[...document.querySelectorAll('.sl')];
+const dotEls=[...dotsW.children];
+
+function onScroll(){
+  const sy=window.scrollY+200;
+  let act=0;
+  secs.forEach((s,i)=>{const el=document.getElementById(s.id);if(el&&el.offsetTop<=sy)act=i;});
+  sLinks.forEach((l,i)=>l.classList.toggle('active',i===act));
+  dotEls.forEach((d,i)=>{d.classList.toggle('!bg-red-500',i===act);d.classList.toggle('w-8',i===act);});
+  document.getElementById('pLabel').textContent=`القسم ${act+1} من 7 — ${secs[act].name}`;
+  const max=document.body.scrollHeight-window.innerHeight;
+  const p=Math.max(0,Math.min(100,Math.round((window.scrollY/max)*100)));
+  document.getElementById('pBar').style.width=p+'%';
+  document.getElementById('pPct').textContent=p+'%';
+  document.getElementById('pPctM').textContent=p+'%';
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+// Tilt
+document.querySelectorAll('.tilt').forEach(c=>{
+  let r;
+  c.addEventListener('mousemove',e=>{
+    cancelAnimationFrame(r);
+    r=requestAnimationFrame(()=>{
+      const b=c.getBoundingClientRect();
+      const rx=(e.clientY-b.top-b.height/2)/14;
+      const ry=(b.width/2-(e.clientX-b.left))/14;
+      c.style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
+    });
+  });
+  c.addEventListener('mouseleave',()=>c.style.transform='perspective(1000px) rotateX(0) rotateY(0) translateZ(0)');
+});
+
+// Particles
+const cv=document.getElementById('cv');
+const cx=cv.getContext('2d');
+let pts=[];
+function rsz(){
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.4+.3}));
+}
+rsz();window.addEventListener('resize',rsz);
+function anim(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.fillStyle=html.classList.contains('dark')?'rgba(255,0,80,0.55)':'rgba(200,0,60,0.3)';
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>cv.width)p.vx*=-1;
+    if(p.y<0||p.y>cv.height)p.vy*=-1;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill();
+  });
+  requestAnimationFrame(anim);
+}
+anim();
+
+// Bar animation
+const bars=document.querySelectorAll('.bar-fill');
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const w=e.target.style.width;e.target.style.width='0%';
+      setTimeout(()=>e.target.style.width=w,120);obs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+bars.forEach(b=>obs.observe(b));
+</script>
+</body>
+</html>
